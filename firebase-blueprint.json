@@ -1,0 +1,482 @@
+{
+  "entities": {
+    "UserPortalProfile": {
+      "title": "UserPortalProfile",
+      "description": "Authenticated user portal profile and role state for the School Management Portal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeRole": { "type": "string", "enum": ["ADMIN", "STAFF", "STUDENT_PARENT"] },
+        "activeStaffId": { "type": "string" },
+        "activeParentMobile": { "type": "string" },
+        "demoSeeded": { "type": "boolean" },
+        "academicSession": { "type": "string" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "activeRole", "activeStaffId", "activeParentMobile", "demoSeeded", "academicSession", "twoFactorEnabled", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student profile with parent link, fee concession, and class captain badge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "admissionNo": { "type": "string" },
+        "name": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "rollNumber": { "type": "integer" },
+        "parentName": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "address": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "feeConcession": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PROMOTED", "TC_ISSUED"] },
+        "classCaptain": { "type": "boolean" },
+        "academicSession": { "type": "string" },
+        "transportRoute": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "admissionNo", "name", "className", "section", "rollNumber", "parentName", "parentMobile", "address", "photoUri", "feeConcession", "status", "classCaptain", "academicSession", "transportRoute", "demoData", "createdAt", "updatedAt"]
+    },
+    "StaffRecord": {
+      "title": "StaffRecord",
+      "description": "Teacher or staff member with assigned classes, permissions, profile details, leave balances, and login metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffCode": { "type": "string" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "joiningDate": { "type": "string" },
+        "lastLoginAt": { "type": "string" },
+        "designation": { "type": "string" },
+        "subject": { "type": "string" },
+        "assignedClasses": { "type": "array" },
+        "permAttendance": { "type": "boolean" },
+        "permNotices": { "type": "boolean" },
+        "permStudents": { "type": "boolean" },
+        "permResults": { "type": "boolean" },
+        "permFees": { "type": "boolean" },
+        "permCompleteClassData": { "type": "boolean" },
+        "monthlySalary": { "type": "integer" },
+        "leaveBalanceCasual": { "type": "integer" },
+        "leaveBalanceSick": { "type": "integer" },
+        "leaveBalanceEarned": { "type": "integer" },
+        "linkedAuthUid": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "active": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffCode", "name", "mobile", "email", "address", "photoUri", "joiningDate", "lastLoginAt", "designation", "subject", "assignedClasses", "permAttendance", "permNotices", "permStudents", "permResults", "permFees", "permCompleteClassData", "monthlySalary", "leaveBalanceCasual", "leaveBalanceSick", "leaveBalanceEarned", "linkedAuthUid", "passwordHash", "passwordSalt", "active", "demoData", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance status per student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "HOLIDAY", "SUNDAY"] },
+        "markedBy": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentName", "className", "section", "dateStr", "monthKey", "status", "markedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "StaffAttendanceRecord": {
+      "title": "StaffAttendanceRecord",
+      "description": "Daily attendance status for a staff member (own data + Admin only).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LEAVE", "HOLIDAY", "SUNDAY"] },
+        "markedBy": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffId", "staffName", "dateStr", "monthKey", "status", "markedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "StaffDocumentRecord": {
+      "title": "StaffDocumentRecord",
+      "description": "Staff-specific HR documents uploaded by Admin (Appointment Letter, ID Card, Experience Certificate).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "docType": { "type": "string", "enum": ["APPOINTMENT_LETTER", "ID_CARD", "EXPERIENCE_CERTIFICATE"] },
+        "title": { "type": "string" },
+        "fileUri": { "type": "string" },
+        "issuedDate": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffId", "staffName", "docType", "title", "fileUri", "issuedDate", "uploadedBy", "demoData", "createdAt", "updatedAt"]
+    },
+    "StaffNotificationRecord": {
+      "title": "StaffNotificationRecord",
+      "description": "Notifications sent to a specific staff member for salary slips, leave decisions, and notices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "category": { "type": "string", "enum": ["SALARY", "LEAVE", "NOTICE"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffId", "category", "title", "message", "read", "demoData", "createdAt"]
+    },
+    "FeeStructure": {
+      "title": "FeeStructure",
+      "description": "Monthly fee breakdown per class.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "className": { "type": "string" },
+        "tuitionFee": { "type": "integer" },
+        "examFee": { "type": "integer" },
+        "labFee": { "type": "integer" },
+        "transportFee": { "type": "integer" },
+        "academicSession": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "tuitionFee", "examFee", "labFee", "transportFee", "academicSession", "demoData", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Monthly student fee billing, concessions, payments, receipts, and Razorpay reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "totalFee": { "type": "integer" },
+        "concession": { "type": "integer" },
+        "paidAmount": { "type": "integer" },
+        "remainingDue": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "DUE"] },
+        "paymentMode": { "type": "string", "enum": ["NONE", "CASH", "UPI", "BANK", "ONLINE"] },
+        "paymentDate": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "slipUri": { "type": "string" },
+        "razorpayRef": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentName", "className", "parentMobile", "monthKey", "totalFee", "concession", "paidAmount", "remainingDue", "status", "paymentMode", "paymentDate", "receiptNumber", "slipUri", "razorpayRef", "demoData", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Exam subject marks, percentage, grade, rank, and report card publish status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "examName": { "type": "string" },
+        "math": { "type": "integer" },
+        "science": { "type": "integer" },
+        "english": { "type": "integer" },
+        "hindi": { "type": "integer" },
+        "social": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "rank": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentName", "className", "section", "examName", "math", "science", "english", "hindi", "social", "totalMarks", "maxMarks", "percentage", "grade", "rank", "published", "demoData", "createdAt", "updatedAt"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "School and class notices, circulars, news, and events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetScope": { "type": "string", "enum": ["ALL", "CLASS", "PARENT"] },
+        "targetClass": { "type": "string" },
+        "category": { "type": "string", "enum": ["NOTICE", "CIRCULAR", "EVENT", "NEWS"] },
+        "dateStr": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "targetScope", "targetClass", "category", "dateStr", "authorName", "authorRole", "demoData", "createdAt", "updatedAt"]
+    },
+    "HomeworkItem": {
+      "title": "HomeworkItem",
+      "description": "Homework, assignments, and study materials posted by staff.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "materialType": { "type": "string", "enum": ["HOMEWORK", "ASSIGNMENT", "STUDY_MATERIAL"] },
+        "dueDate": { "type": "string" },
+        "attachmentLabel": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "title", "description", "materialType", "dueDate", "attachmentLabel", "teacherName", "demoData", "createdAt", "updatedAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Online admission enquiry and application with review status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "applyingClass": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "previousSchool": { "type": "string" },
+        "documentLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CONVERTED"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "applicantName", "applyingClass", "parentName", "parentMobile", "previousSchool", "documentLabel", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Leave applications submitted by staff or students with leave type and day count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterRole": { "type": "string", "enum": ["STAFF", "STUDENT"] },
+        "leaveType": { "type": "string", "enum": ["CASUAL", "SICK", "EARNED", "UNPAID"] },
+        "daysCount": { "type": "integer" },
+        "fromDate": { "type": "string" },
+        "toDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "requesterId", "requesterName", "requesterRole", "leaveType", "daysCount", "fromDate", "toDate", "reason", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "PublicContentItem": {
+      "title": "PublicContentItem",
+      "description": "Admin-editable public website profiles, events, gallery, toppers, downloads, facilities, and bilingual quote.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentType": { "type": "string", "enum": ["LEADERSHIP", "EVENT", "GALLERY", "TOPPER", "DOWNLOAD", "FACILITY", "QUOTE"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "meta": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentType", "title", "subtitle", "description", "meta", "imageKey", "displayOrder", "demoData", "createdAt", "updatedAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Weekly timetable periods by class.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "className": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "periodNumber": { "type": "integer" },
+        "timeRange": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "dayOfWeek", "periodNumber", "timeRange", "subject", "teacherName", "demoData", "createdAt", "updatedAt"]
+    },
+    "SalarySlip": {
+      "title": "SalarySlip",
+      "description": "Monthly salary slips for staff with paid date (visible only to that staff member and Admin).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "basicPay": { "type": "integer" },
+        "allowance": { "type": "integer" },
+        "deduction": { "type": "integer" },
+        "netPay": { "type": "integer" },
+        "paidDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["PAID", "PENDING"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffId", "staffName", "monthKey", "basicPay", "allowance", "deduction", "netPay", "paidDate", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "FeedbackRecord": {
+      "title": "FeedbackRecord",
+      "description": "Parent and student feedback or complaints.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "category": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentName", "parentMobile", "category", "message", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable audit trail recording who changed what and when.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetEntity": { "type": "string" },
+        "details": { "type": "string" },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorName", "actorRole", "action", "targetEntity", "details", "demoData", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPortalProfile" },
+      "description": "Authenticated user portal profile"
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Students enrolled across configured school classes"
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffRecord" },
+      "description": "School staff, permissions, credentials, leave balances, and personal details"
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily student attendance records"
+    },
+    "/users/{userId}/staff_attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/StaffAttendanceRecord" },
+      "description": "Daily staff attendance records (self + Admin only)"
+    },
+    "/users/{userId}/staff_documents/{docId}": {
+      "schema": { "$ref": "#/entities/StaffDocumentRecord" },
+      "description": "Staff HR documents uploaded by Admin (self + Admin only)"
+    },
+    "/users/{userId}/staff_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/StaffNotificationRecord" },
+      "description": "Staff personal notifications for salary, leave, and notices"
+    },
+    "/users/{userId}/fee_structures/{structureId}": {
+      "schema": { "$ref": "#/entities/FeeStructure" },
+      "description": "Fee structures by class"
+    },
+    "/users/{userId}/fee_records/{recordId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Monthly student fee records and payments"
+    },
+    "/users/{userId}/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Exam marks and report cards"
+    },
+    "/users/{userId}/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeItem" },
+      "description": "Notices and circulars"
+    },
+    "/users/{userId}/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkItem" },
+      "description": "Homework, assignments, and study material"
+    },
+    "/users/{userId}/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Online admission enquiries and applications"
+    },
+    "/users/{userId}/leave_requests/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Staff and student leave applications (staff strictly isolated to own requests)"
+    },
+    "/users/{userId}/public_content/{contentId}": {
+      "schema": { "$ref": "#/entities/PublicContentItem" },
+      "description": "Admin-editable public website items including bilingual homepage quote"
+    },
+    "/users/{userId}/timetable/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "Class timetable entries"
+    },
+    "/users/{userId}/salary_slips/{slipId}": {
+      "schema": { "$ref": "#/entities/SalarySlip" },
+      "description": "Staff monthly salary slips (strictly isolated to own staffId + Admin)"
+    },
+    "/users/{userId}/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackRecord" },
+      "description": "Parent and student feedback and complaints"
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable audit trail"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Saniya Inter College",
+  "description": "Official School Management Portal and Public Website for Saniya Inter College (Classes 6 to 12) with Admin, Staff, and Student/Parent portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
